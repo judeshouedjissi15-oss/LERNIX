@@ -1,0 +1,96 @@
+<!doctype html>
+<html lang="fr">
+  <head>
+    <meta charset="utf-8" />
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1, viewport-fit=cover"
+    />
+    <title>LERNIX — Écoles, parents et élèves connectés</title>
+    <link rel="icon" href="assets/lernix-favicon.png" />
+    <link rel="apple-touch-icon" href="assets/lernix-icon.png" />
+    <meta property="og:site_name" content="LERNIX" />
+    <meta
+      property="og:title"
+      content="LERNIX — Écoles, parents et élèves connectés"
+    />
+    <meta
+      property="og:description"
+      content="Annuaire des établissements, inscriptions en ligne, suivi par matricule, notes et bulletins, resources de produits digitaux — la plateforme scolaire pour l'Afrique."
+    />
+    <meta property="og:image" content="assets/lernix-logo.png" />
+    <meta name="twitter:card" content="summary" />
+    <meta
+      name="twitter:title"
+      content="LERNIX — Écoles, parents et élèves connectés"
+    />
+    <meta name="twitter:image" content="assets/lernix-logo.png" />
+
+    <link rel="stylesheet" href="css/01-lernix-base.css" />
+    <link rel="stylesheet" href="css/02-e-lernix.css" />
+  </head>
+  <body>
+    <noscript>
+      <div
+        style="
+          font-family: system-ui, sans-serif;
+          max-width: 640px;
+          margin: 60px auto;
+          padding: 28px;
+          border: 2px solid #b91c1c;
+          border-radius: 16px;
+        "
+      >
+        <h1 style="margin-top: 0; color: #b91c1c">JavaScript est désactivé</h1>
+        <p>
+          LERNIX fonctionne entièrement dans le navigateur : activez JavaScript
+          pour démarrer.
+        </p>
+      </div>
+    </noscript>
+    <!-- Garde-fou : si les modules js/ ne chargent pas (fichier ouvert depuis
+         l'intérieur du ZIP, déplacé seul, ou scripts bloqués), on affiche une
+         carte d'aide au lieu d'une page blanche. -->
+    <script>
+      window.addEventListener("load", function () {
+        setTimeout(function () {
+          var app = document.getElementById("app");
+          if (app && !app.innerHTML.trim() && typeof window.go !== "function") {
+            document.body.innerHTML =
+              '<div style="font-family:system-ui,sans-serif;max-width:680px;margin:48px auto;padding:28px 32px;border:2px solid #b91c1c;border-radius:16px;color:#111;background:#fff;line-height:1.6">' +
+              '<h1 style="margin-top:0;color:#b91c1c;font-size:24px">La plateforme ne peut pas démarrer ici</h1>' +
+              "<p>Ce fichier est le <b>point d'entrée</b> du projet : il n'est pas autonome. Il a besoin des dossiers <b>js/</b>, <b>css/</b> et <b>assets/</b> placés <b>à côté de lui</b>. S'il a été ouvert depuis l'intérieur du ZIP (sans extraction) ou copié tout seul ailleurs, rien ne peut s'afficher.</p>" +
+              "<p><b>Comment ouvrir LERNIX correctement :</b></p>" +
+              '<ol style="padding-left:20px">' +
+              "<li><b>Extraire tout le ZIP</b> d'abord (clic droit → « Extraire tout »), puis ouvrir <b>lernix-code-source/lernix.html</b> — jamais depuis l'intérieur du ZIP.</li>" +
+              "<li>Ou mieux : ouvrir le dossier extrait dans <b>VS Code</b> (Fichier → Ouvrir le dossier), cliquer sur lernix.html et appuyer sur <b>F5</b>.</li>" +
+              "<li>Ou utiliser la version « <b>fichier unique</b> » (version-fichier-unique/lernix.html, ≈ 1,2 Mo), qui fonctionne seule par double-clic.</li>" +
+              "</ol>" +
+              "<p style=\"color:#555\">À savoir : ce fichier d'entrée ne pèse que quelques kilo-octets, c'est normal. Si votre fichier s'appelle « fichier unique » et reste blanc, le téléchargement était incomplet — téléchargez-le de nouveau et vérifiez qu'il fait bien ≈ 1,2 Mo.</p>" +
+              "</div>";
+          }
+        }, 1200);
+      });
+    </script>
+    <header id="hd"></header>
+    <main id="app"></main>
+    <!-- Application LERNIX — code source structuré. -->
+    <dialog id="dlg"></dialog>
+    <!-- L ordre des scripts ci-dessous est SIGNIFICATIF : chaque étape s appuie sur les précédentes. -->
+    <script src="js/01-noyau-base.js"></script>
+    <script src="js/02-noyau-donnees.js"></script>
+    <script src="js/03-noyau-langues.js"></script>
+    <script src="js/04-moteur-e-lernix.js"></script>
+    <script src="js/05-vues-vues-generalites.js"></script>
+    <script src="js/06-vues-vie-scolaire.js"></script>
+    <script src="js/07-vues-cahier-de-texte-direction-censeur-direct.js"></script>
+    <script src="js/08-vues-configuration-de-l-etablissement-3-nivea.js"></script>
+    <script src="js/09-vues-module-parents-suivi-parental-espace-eco.js"></script>
+    <script src="js/10-vues-espace-parent-helpers-vues.js"></script>
+    <script src="js/11-admin-code-source.js"></script>
+    <script src="js/12-pont-integration.js"></script>
+    <script src="js/13-e-lernix-espaces.js"></script>
+    <script src="js/14-e-lernix-administration.js"></script>
+    <script src="js/15-e-lernix-langues.js"></script>
+  </body>
+</html>

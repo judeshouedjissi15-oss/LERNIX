@@ -1,0 +1,26 @@
+# Système
+.DS_Store
+Thumbs.db
+
+# Node / outils
+node_modules/
+__pycache__/
+*.log
+
+# Divers
+*.tmp
+.vscode/*.local
+
+# Secrets et configurations locales
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+secrets/
+
+# Sorties temporaires
+dist/
+download/
+backup/
+data/

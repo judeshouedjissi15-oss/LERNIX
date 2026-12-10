@@ -1,0 +1,17 @@
+{
+  "name": "lernix",
+  "version": "1.0.0",
+  "description": "LERNIX — plateforme scolaire avec E-LERNIX intégré : annuaire des établissements, inscriptions en ligne, notes et bulletins, cours en ligne.",
+  "author": "HOUEDJISSI Judes",
+  "license": "MIT",
+  "private": true,
+  "scripts": {
+    "start": "node tools/server.js",
+    "start:node": "node tools/server.js",
+    "check": "node tools/check-project.js",
+    "test": "node tools/check-project.js",
+    "build": "node tools/build-single-file.js",
+    "build:single": "node tools/build-single-file.js",
+    "start:public": "node tools/server.js"
+  }
+}

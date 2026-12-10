@@ -1,21 +1,16 @@
-# Security Policy
+# Sécurité
 
-## Supported Versions
+LERNIX est actuellement une application statique qui utilise localStorage. Cette architecture est adaptée à un prototype ou à une démonstration locale, mais pas à des données scolaires réelles ou à une production multi-utilisateurs.
 
-Use this section to tell people about which versions of your project are
-currently being supported with security updates.
+Les secrets suivants ne doivent jamais être placés dans JavaScript, HTML, localStorage ou les fichiers publics :
 
-| Version | Supported          |
-| ------- | ------------------ |
-| 5.1.x   | :white_check_mark: |
-| 5.0.x   | :x:                |
-| 4.0.x   | :white_check_mark: |
-| < 4.0   | :x:                |
+- clés API Brevo
+- clés Fedapay
+- mots de passe
+- secrets de webhook
+- jetons administrateur
+- chaînes de connexion à une base de données
 
-## Reporting a Vulnerability
+Avant une mise en production, déplacer l’authentification, les paiements, les e-mails, les fichiers et les autorisations vers une API serveur. Conserver les mots de passe avec Argon2id ou bcrypt, utiliser des sessions HTTP sécurisées, vérifier les webhooks et maintenir une sauvegarde chiffrée de la base.
 
-Use this section to tell people how to report a vulnerability.
-
-Tell them where to go, how often they can expect to get an update on a
-reported vulnerability, what to expect if the vulnerability is accepted or
-declined, etc.
+Pour signaler une vulnérabilité, ne publiez pas de secret dans une issue. Contactez le mainteneur directement et fournissez les étapes de reproduction ainsi que l’impact potentiel.
